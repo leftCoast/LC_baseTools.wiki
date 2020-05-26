@@ -54,4 +54,4 @@ Again, just like above, this is used internally by the timer code to tell the bl
 
 
 
-Blinker is derived from the squareWave class. This means that all the calls from that class are also available to the user when using the blinker class.
+Blinker is derived from the [squareWave](https://github.com/leftCoast/LC_baseTools/wiki/squareWave) class. This means that all the calls from that class are also available to the user when using the blinker class.
