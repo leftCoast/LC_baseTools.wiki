@@ -2,7 +2,7 @@
 
 ## Abstract:
 
-XXX There are so many times, when working with code, you want something to blink an LED. Its the "hello world" of micro processor work. But there's more to it isn't there? A blinking LED shouldn't consume the entire useful output of your processor. It would be nice to just have it go off and do its blink thing, in the background, without getting in the way. This is what blinker was designed for. Hook an LED to a pin and ground, with the appropriate resistor, tell blinker what pin its using, and let it go. The LED blinks. It's magic!
+There are so many times, when working with code, you want something to blink an LED. Its the "hello world" of micro processor work. But, there's more to it isn't there? A blinking LED shouldn't consume the entire useful output of your processor. It would be nice to just have it go off and do its blink thing, in the background, without getting in the way. This is what blinker was designed for. Hook an LED to a pin and ground, with the appropriate resistor, tell blinker what pin its using, and let it go. The LED blinks. It's magic!
 
 Well actually, there is one caveat. You have to include a call to idle(); in your loop() method. idle() is what allows things that "run in the background" to run in the background. More on that later.
 
@@ -26,19 +26,7 @@ inInverse : If your LED comes on when you ground the LED pin instead of putting 
 ### Other methods..
 
 `
-void setInverse(bool inInverse)
-`
-
-This call sets either using power or ground to switch on the LED. Typically this is set in the constructor and the user doesn't ever need to call this implicitly.
-
-`
-void setLight(bool onOff)
-`
-
-Turn the LED on or off. Again, this is used by the object and not typically called by the user. Its there if you want it. Or, if someone wants to override it and do something else.
-
-`
-void setBlink(bool onOff)
+void setOnOff(bool onOff)
 `
 
 Starts or stops the blinker. Used quite frequently by the user for turning the blinking on and off.
@@ -51,13 +39,16 @@ Returns the running state of the blinker. Is it running or not?
 
 
 `
-void setTimes(float inOnMs, float inPeriodMs)
+void pulseOn(void)
 `
 
-Used for changing the times of the blinker. Slower, faster, longer shorter. Very handy for dynamic blinking.
+Not typically called by the user. This is used internally from the timer code to tell the blinker when to turn on the LED.
 
 `
-void	idle(void)
+void pulseOff(void)
 `
 
-Because blinker inherits idler, it has an idle method. This is where everything happens in the background.
+Again, just like above, this is used internally by the timer code to tell the blinker it's time to turn the LED off.
+
+
+Blinker is derived from the squareWave class, so all the calls from that class are also available to the user when using blinker.
