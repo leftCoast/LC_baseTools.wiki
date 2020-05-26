@@ -31,6 +31,7 @@ void setOnOff(bool onOff)
 
 Starts or stops the blinker. Used quite frequently by the user for turning the blinking on and off.
 
+
 `
 bool	blinking();
 `
@@ -42,7 +43,8 @@ Returns the running state of the blinker. Is it running or not?
 void pulseOn(void)
 `
 
-Not typically called by the user. This is used internally from the timer code to tell the blinker when to turn on the LED.
+Not typically called by the user. This is used internally by the timer code to tell the blinker when to turn on the LED.
+
 
 `
 void pulseOff(void)
@@ -51,4 +53,5 @@ void pulseOff(void)
 Again, just like above, this is used internally by the timer code to tell the blinker it's time to turn the LED off.
 
 
+  
 Blinker is derived from the squareWave class, so all the calls from that class are also available to the user when using blinker.
