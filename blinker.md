@@ -50,8 +50,8 @@ Not typically called by the user. This is used internally by the timer code to t
 void pulseOff(void)
 `
 
-Again, just like above, this is used internally by the timer code to tell the blinker it's time to turn the LED off.
+Again, just like above, this is used internally by the timer code to tell the blinker it's time to turn the LED off.  
 
 
-  
-Blinker is derived from the squareWave class, so all the calls from that class are also available to the user when using blinker.
+
+Blinker is derived from the squareWave class. This means that all the calls from that class are also available to the user when using the blinker class.
